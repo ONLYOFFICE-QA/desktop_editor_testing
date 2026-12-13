@@ -20,6 +20,7 @@ class TestData:
     snap_package: bool = False
     appimage_package: bool = False
     flatpak_package: bool = False
+    enterprise: bool = False
     open_retries: int = 5
     test_name: str = None
 

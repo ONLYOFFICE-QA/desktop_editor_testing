@@ -15,7 +15,8 @@ def open_test(
         snap: bool = False,
         appimage: bool = False,
         flatpak: bool = False,
-        open_retries: int = 10
+        open_retries: int = 10,
+        enterprise: bool = False
 ):
     config = TestData(
         version=version,
@@ -27,20 +28,29 @@ def open_test(
         snap_package=snap,
         appimage_package=appimage,
         flatpak_package=flatpak,
-        open_retries=open_retries
+        open_retries=open_retries,
+        enterprise=enterprise
     )
 
     OpenTest(test_data=config).run()
 
 
 @task
-def install_desktop(c, version: str = None, config: str = None, license: str = None, debug: bool = False):
+def install_desktop(
+        c,
+        version: str = None,
+        config: str = None,
+        license: str = None,
+        debug: bool = False,
+        enterprise: bool = False
+):
     tools = TestTools(
         TestData(
             version=version,
             virtual_display=False,
             custom_config=config if config else None,
-            license_file_path=license
+            license_file_path=license,
+            enterprise=enterprise
         )
     )
 
