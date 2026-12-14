@@ -33,40 +33,48 @@
     "debian": {
       "amd64": {
         "package_cef107": "onlyoffice-desktopeditors_[version]~cef107_amd64.deb",
-        "package": "onlyoffice-desktopeditors_[version]_amd64.deb"
+        "package": "onlyoffice-desktopeditors_[version]_amd64.deb",
+        "package_enterprise": "onlyoffice-desktopeditors-enterprise_[version]_amd64.deb"
       },
       "arm64": {
         "package_cef107": "onlyoffice-desktopeditors_[version]~cef107_arm64.deb",
-        "package": "onlyoffice-desktopeditors_[version]_arm64.deb"
+        "package": "onlyoffice-desktopeditors_[version]_arm64.deb",
+        "package_enterprise": "onlyoffice-desktopeditors-enterprise_[version]_arm64.deb"
       }
     },
     "rhel": {
       "amd64": {
         "package_cef107": "onlyoffice-desktopeditors-[version]~cef107.el7.x86_64.rpm",
-        "package": "onlyoffice-desktopeditors-[version].el7.x86_64.rpm"
+        "package": "onlyoffice-desktopeditors-[version].el7.x86_64.rpm",
+        "package_enterprise": "onlyoffice-desktopeditors-enterprise-[version].el7.x86_64.rpm"
       },
       "arm64": {
         "package_cef107": "onlyoffice-desktopeditors-[version]~cef107.el7.aarch64.rpm",
-        "package": "onlyoffice-desktopeditors-[version].el7.aarch64.rpm"
+        "package": "onlyoffice-desktopeditors-[version].el7.aarch64.rpm",
+        "package_enterprise": "onlyoffice-desktopeditors-enterprise-[version].el7.aarch64.rpm"
       }
     },
     "suse": {
       "amd64": {
         "package_cef107": "onlyoffice-desktopeditors-[version]~cef107.suse12.x86_64.rpm",
-        "package": "onlyoffice-desktopeditors-[version].suse12.x86_64.rpm"
+        "package": "onlyoffice-desktopeditors-[version].suse12.x86_64.rpm",
+        "package_enterprise": "onlyoffice-desktopeditors-enterprise-[version].suse12.x86_64.rpm"
       },
       "arm64": {
         "package_cef107": "onlyoffice-desktopeditors-[version]~cef107.suse12.aarch64.rpm",
-        "package": "onlyoffice-desktopeditors-[version].suse12.aarch64.rpm"
+        "package": "onlyoffice-desktopeditors-[version].suse12.aarch64.rpm",
+        "package_enterprise": "onlyoffice-desktopeditors-enterprise-[version].suse12.aarch64.rpm"
       }
     },
     "inno": {
       "amd64": {
         "package": "ONLYOFFICE-DesktopEditors-[version]-x64.exe",
+        "package_enterprise": "ONLYOFFICE-DesktopEditors-Enterprise-[version]-x64.exe",
         "package_xp": "ONLYOFFICE-DesktopEditors-XP-[version]-x64.exe"
       },
       "arm64": {
         "package": "ONLYOFFICE-DesktopEditors-[version]-arm64.exe",
+        "package_enterprise": "ONLYOFFICE-DesktopEditors-Enterprise-[version]-arm64.exe",
         "package_xp": "ONLYOFFICE-DesktopEditors-XP-[version]-arm64.exe"
       }
     }

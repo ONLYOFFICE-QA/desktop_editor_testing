@@ -52,9 +52,17 @@ to specify a custom configuration file
 
 `-l` or `--license` - to specify the license file
 
+`-e` or `--enterprise` - to test the Enterprise package instead of the
+community one: deb, rpm and exe only (no snap, appimage or flatpak, no
+packages for Windows Vista/XP or Ubuntu 14.04). A custom config from `-c`
+needs `package_enterprise` names and `linux_enterprise_run_command` /
+`windows_enterprise_run_command`
+
 #### Example open-test command
 
 `invoke open-test -d -t -v 7.4.1.36 -c ./my_config.json`
+
+`invoke open-test -d -e -v 10.0.5.56` - open test of the Enterprise package
 
 ### Command for install desktop
 
@@ -70,6 +78,9 @@ to specify a custom configuration file
 `-t` or `--telegram` - to send the report to telegram
 
 `-l` or `--license` - to specify the license file
+
+`-e` or `--enterprise` - to install the Enterprise package instead of the
+community one
 
 #### Example install-desktop command
 

@@ -23,6 +23,7 @@ class UrlGenerator:
         self.host_name = HostInfo().name().lower()
         self.host_version = HostInfo().version
         self.config = self._get_config(data.custom_config)
+        self.enterprise = data.enterprise
         self.__arch = None
         print(f"[green]|INFO| Host Information: {self.host_name} {HostInfo().version}")
 
@@ -59,6 +60,14 @@ class UrlGenerator:
             package_key = 'package_xp'
         else:
             package_key = 'package'
+
+        if self.enterprise:
+            if package_key != 'package':
+                raise UrlException(
+                    f"[red]|ERROR| There is no enterprise variant of {package_key} "
+                    f"for {self.host_name} {self.host_version}"
+                )
+            package_key = 'package_enterprise'
 
         return self._get_package_name(package_key)
 

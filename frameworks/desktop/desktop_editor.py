@@ -125,7 +125,7 @@ class DesktopEditor:
 
     def _generate_running_command(self):
         def raise_command_error():
-            raise DesktopException(f"|ERROR| Can't get running command, key: {HostInfo().os}_run_command")
+            raise DesktopException(f"|ERROR| Can't get running command, key: {self._get_run_command_key()}")
 
         if self.data.appimage_package:
             if self.package.path and isfile(self.package.path):
@@ -134,7 +134,9 @@ class DesktopEditor:
         return self.config.get(self._get_run_command_key()) or raise_command_error()
 
     def _get_run_command_key(self):
-        return f'{HostInfo().os if self.data.is_default_package() else self.package.name.lower()}_run_command'
+        if not self.data.is_default_package():
+            return f'{self.package.name.lower()}_run_command'
+        return f"{HostInfo().os}{'_enterprise' if self.data.enterprise else ''}_run_command"
 
     def _generate_get_version_cmd(self) -> str:
         if self.os.lower() == 'windows':
