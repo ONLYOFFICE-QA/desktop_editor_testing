@@ -2,6 +2,20 @@
 from invoke import task
 from tests import OpenTest, TestTools, TestData
 
+PACKAGES = ('community', 'enterprise', 'snap', 'appimage', 'flatpak')
+
+
+def _package_options(package: str, allowed: tuple = PACKAGES) -> dict:
+    if package not in allowed:
+        raise ValueError(f"Unknown package: {package}. Use one of: {', '.join(allowed)}")
+
+    return dict(
+        enterprise=package == 'enterprise',
+        snap_package=package == 'snap',
+        appimage_package=package == 'appimage',
+        flatpak_package=package == 'flatpak'
+    )
+
 
 @task
 def open_test(
@@ -12,11 +26,10 @@ def open_test(
         config: str = None,
         telegram: bool = False,
         license: str = None,
-        snap: bool = False,
-        appimage: bool = False,
-        flatpak: bool = False,
         open_retries: int = 10,
-        enterprise: bool = False
+        package: str = 'community',
+        install: bool = False,
+        package_path: str = None
 ):
     config = TestData(
         version=version,
@@ -25,11 +38,10 @@ def open_test(
         custom_config=config if config else None,
         telegram=telegram,
         license_file_path=license,
-        snap_package=snap,
-        appimage_package=appimage,
-        flatpak_package=flatpak,
         open_retries=open_retries,
-        enterprise=enterprise
+        install=install,
+        package_path=package_path,
+        **_package_options(package)
     )
 
     OpenTest(test_data=config).run()
@@ -42,7 +54,8 @@ def install_desktop(
         config: str = None,
         license: str = None,
         debug: bool = False,
-        enterprise: bool = False
+        package: str = 'community',
+        install: bool = False
 ):
     tools = TestTools(
         TestData(
@@ -50,11 +63,11 @@ def install_desktop(
             virtual_display=False,
             custom_config=config if config else None,
             license_file_path=license,
-            enterprise=enterprise
+            **_package_options(package, allowed=('community', 'enterprise'))
         )
     )
 
-    tools.install_package(desktop=tools.desktop)
+    tools.install_package(desktop=tools.desktop) if install else None
     tools.check_installed()
     tools.check_correct_version()
     tools.desktop.set_license()

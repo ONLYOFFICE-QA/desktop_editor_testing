@@ -101,7 +101,11 @@ class DesktopEditor:
                 )
 
     def get_version(self) -> "str | None":
-        version = re.findall(r"\d+\.\d+\.\d+\.\d+", FileUtils.output_cmd(self._generate_get_version_cmd()))
+        try:
+            command = self._generate_get_version_cmd()
+        except DesktopException:  # no run command, e.g. the AppImage file is missing
+            return None
+        version = re.findall(r"\d+\.\d+\.\d+\.\d+", FileUtils.output_cmd(command))
         return version[0] if version else None
 
     def _wait_msg_is_present(self, wait_msg: str, stdout_process: Popen) -> bool:
