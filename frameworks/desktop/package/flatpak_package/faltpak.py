@@ -19,7 +19,7 @@ class Flatpak(Package):
     find_cmd_pattern = r"flatpak install --user[^\n]*"
 
     def __init__(self):
-        self.pr = PullRequest(repo_name=self.config['repo_name'], pull_num=self.config["pull_num"])
+        self.pr = None
         self.flatpak = FlatPakInstaller()
 
     @property
@@ -27,6 +27,8 @@ class Flatpak(Package):
         return "Flatpak"
 
     def install(self) -> None:
+        # Built here, not in __init__: only installing needs the GitHub token
+        self.pr = PullRequest(repo_name=self.config['repo_name'], pull_num=self.config["pull_num"])
         self.flatpak.install()
         command = self._get_last_build_install_cmd()
         if not self._check_package_exist(link=self._get_package_link(command=command)):

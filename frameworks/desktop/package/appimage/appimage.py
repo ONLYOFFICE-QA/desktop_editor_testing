@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import re
 import requests
-from os.path import dirname, realpath, join, getsize
+from os.path import dirname, realpath, join, getsize, abspath
 from subprocess import call
 from typing import Optional
 
@@ -22,16 +22,19 @@ class AppImage(Package):
 
     def __init__(self, data: Data):
         self.data = data
-        self.api = GitHubApi(repo_owner=self.repo_config['repo_owner'], repo_name=self.repo_config['repo_name'])
+        self.api = None
         self.version_handler = VersionHandler(version=self.data.version)
         self.find_version = f"{self.version_handler.without_build}-{self.version_handler.build}"
-        self.path = None
+        # abspath: the path is run as a command, a bare relative name would be looked up on PATH
+        self.path = abspath(data.package_path) if data.package_path else None
 
     @property
     def name(self) -> str:
         return 'AppImage'
 
     def install(self) -> None:
+        # Built here, not in __init__: only downloading needs the GitHub token
+        self.api = GitHubApi(repo_owner=self.repo_config['repo_owner'], repo_name=self.repo_config['repo_name'])
         archive_path = self.download_appimage(artifact=self._get_artifact())
         execute_dir = self.unpacking_appimage_archive(archive_path=archive_path)
         self.path = self.find_appimage_path(appimage_dir=execute_dir)

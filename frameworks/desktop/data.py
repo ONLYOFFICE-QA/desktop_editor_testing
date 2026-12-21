@@ -14,6 +14,7 @@ class Data:
     appimage_package: bool = False
     flatpak_package: bool = False
     enterprise: bool = False
+    package_path: str = None
 
     def __post_init__(self):
         self.specific_packages: list = [self.snap_package, self.appimage_package, self.flatpak_package]

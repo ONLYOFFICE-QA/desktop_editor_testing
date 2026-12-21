@@ -21,6 +21,8 @@ class TestData:
     appimage_package: bool = False
     flatpak_package: bool = False
     enterprise: bool = False
+    install: bool = False
+    package_path: str = None
     open_retries: int = 5
     test_name: str = None
 
@@ -38,3 +40,7 @@ class TestData:
     def _check_package_options(self):
         if sum([self.snap_package, self.appimage_package, self.flatpak_package]) > 1:
             raise ValueError("Only one option from snap, appimage, flatpak should be enabled..")
+        if self.update_from and not self.install:
+            raise ValueError("--update-from needs --install.")
+        if self.update_from and any([self.snap_package, self.appimage_package, self.flatpak_package]):
+            raise ValueError("--update-from works only with community and enterprise packages.")
