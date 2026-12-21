@@ -19,7 +19,7 @@ class OpenTest:
     def run(self):
         print(f"[green]|INFO| {self.package_name} package test running...")
         if self.data.install:
-            self.install_desktop()
+            self.update_desktop() if self.data.update_from else self.install_desktop()
         elif self.data.appimage_package:
             self._check_appimage_path()
         self.test_tools.check_installed() if self.is_default_package else None
@@ -62,4 +62,11 @@ class OpenTest:
             self.test_tools.old_desktop,
             custom_installer='rpm -i' if HostInfo().name().lower() in ['opensuse'] else None
         )
+        old_version = self.test_tools.old_desktop.get_version()
+        if old_version != self.data.update_from:
+            self.test_tools.write_results('NOT_INSTALLED')
+            raise TestException(
+                f"[red]|ERROR| Version {self.data.update_from} to update from is not installed. "
+                f"Current version: {old_version}"
+            )
         self.install_desktop()

@@ -63,6 +63,10 @@ Ubuntu 14.04). A custom config from `-c` needs `package_enterprise` names and
 Without it nothing is downloaded or installed: the test checks the version
 that is already installed
 
+`-u <version>` or `--update-from <version>` - to test an update: the old
+version is installed first, then the tested one. Needs `--install`;
+`community` and `enterprise` only
+
 `--package-path <path>` - the AppImage file that is already on the machine,
 for `--package appimage` without `--install`. A missing file is reported as
 `CANT_GET_PACKAGE`
